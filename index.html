@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Rock paper Scissor
+        </title>
+    </head>
+    <body>
+        <p>Rock Paper Scissors</p>
+        <button onclick="play('Rock')">Rock</button>
+        <button onclick="play('Paper')">Paper</button>
+        <button onclick="play('Scissors')">Scissors</button>
+        <script>
+            function play(userMove) {
+                const rno = Math.random();
+                let compMove = '';
+                if (rno < 0.34) {
+                    compMove = 'Rock';
+                } else if (rno < 0.67) {
+                    compMove = 'Paper';
+                } else {
+                    compMove = 'Scissors';
+                }
+                let result = '';
+                if (userMove === compMove) {
+                    result = 'tie';
+                } else if (
+                    (userMove === 'Rock' && compMove === 'Scissors') ||
+                    (userMove === 'Paper' && compMove === 'Rock') ||
+                    (userMove === 'Scissors' && compMove === 'Paper')
+                ) {
+                    result = 'win';
+                } else {
+                    result = 'lose';
+                }
+                alert('You ' + result + ' computer chose ' + compMove);
+            }
+        </script>
+    </body>
+</html>
